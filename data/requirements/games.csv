@@ -1,0 +1,22 @@
+game,resolution,settings,target_fps,min_gpu_score,min_cpu_score,min_vram_gb,min_ram_gb,notes,source_url,as_of
+Cyberpunk 2077,1440p,high,60,75,70,12,16,"DLSS Quality or FSR Quality; ray tracing off; 1% lows ~55 fps",https://www.techpowerup.com/gpu-specs/geforce-rtx-4070-ti.c3829,2024-01-15
+Cyberpunk 2077,1440p,ultra,60,85,75,12,16,"DLSS Quality; psycho ray tracing; 1% lows ~50 fps",https://www.tomshardware.com/reviews/cyberpunk-2077-benchmarks,2024-01-15
+Cyberpunk 2077,1080p,high,60,60,60,8,16,"Native rasterization; high preset",https://www.techpowerup.com/gpu-specs/geforce-rtx-3060-12gb.c3697,2024-01-15
+Elden Ring,1440p,max,60,55,55,8,16,"CPU bound in open areas; 1% lows ~50 fps",https://www.techspot.com/review/2700-elden-ring-benchmarks/,2023-03-10
+Elden Ring,1080p,max,60,45,50,6,16,"Mostly GPU bound at 1080p",https://www.techspot.com/review/2700-elden-ring-benchmarks/,2023-03-10
+Baldur's Gate 3,1440p,high,60,65,65,8,16,"Act 3 city areas are CPU heavy; Vulkan",https://www.gamersnexus.net/hwreviews/3742-baldurs-gate-3-benchmark,2023-08-15
+Baldur's Gate 3,1080p,high,60,50,55,8,16,"Less VRAM pressure at 1080p",https://www.gamersnexus.net/hwreviews/3742-baldurs-gate-3-benchmark,2023-08-15
+Alan Wake 2,1440p,high,60,80,70,12,16,"Mesh shaders; heavy RT; DLSS/FSR Quality",https://www.techpowerup.com/review/nvidia-geforce-rtx-4080/25.html,2023-10-20
+Alan Wake 2,1080p,medium,60,60,60,8,16,"Medium preset; FSR Quality",https://www.techpowerup.com/review/nvidia-geforce-rtx-4080/25.html,2023-10-20
+Starfield,1440p,high,60,70,75,12,16,"CPU bound in cities; Creation Engine 2",https://www.techspot.com/review/2600-starfield-benchmarks/,2023-09-10
+Starfield,1080p,high,60,55,65,8,16,"1080p reduces GPU load but CPU still heavy",https://www.techspot.com/review/2600-starfield-benchmarks/,2023-09-10
+Call of Duty MW3 (2023),1440p,competitive,144,70,80,10,16,"Low settings for high fps; CPU bound",https://www.tomshardware.com/reviews/cod-mw3-benchmarks,2023-11-15
+Call of Duty MW3 (2023),1080p,competitive,144,55,70,8,16,"1080p low; high refresh competitive",https://www.tomshardware.com/reviews/cod-mw3-benchmarks,2023-11-15
+Red Dead Redemption 2,1440p,high,60,70,65,10,16,"Vulkan; CPU bound in towns",https://www.techspot.com/review/2200-rdr2-benchmarks/,2022-01-15
+Red Dead Redemption 2,1080p,high,60,55,55,8,16,"1080p high; less VRAM needed",https://www.techspot.com/review/2200-rdr2-benchmarks/,2022-01-15
+Fortnite,1440p,epic,144,60,70,8,16,"Chapter 5; DX11; competitive settings lower",https://www.techspot.com/review/2500-fortnite-chapter5-benchmarks/,2023-12-10
+Fortnite,1080p,competitive,240,50,75,6,16,"Low settings; high refresh; CPU bound",https://www.techspot.com/review/2500-fortnite-chapter5-benchmarks/,2023-12-10
+Apex Legends,1440p,high,144,65,75,8,16,"High preset; 144 fps target",https://www.gamersnexus.net/hwreviews/3600-apex-legends-benchmark,2023-05-10
+Apex Legends,1080p,competitive,240,50,80,6,16,"Low settings; CPU bound at high fps",https://www.gamersnexus.net/hwreviews/3600-apex-legends-benchmark,2023-05-10
+Hogwarts Legacy,1440p,high,60,70,65,12,16,"Unreal Engine 4; heavy shader compilation stutter",https://www.techpowerup.com/review/hogwarts-legacy-benchmarks,2023-02-20
+Hogwarts Legacy,1080p,high,60,55,55,8,16,"1080p high; 16GB RAM recommended",https://www.techpowerup.com/review/hogwarts-legacy-benchmarks,2023-02-20
