@@ -1,0 +1,26 @@
+part_id,category,manufacturer,model,aliases,core_count,thread_count,base_clock_ghz,boost_clock_ghz,tdp_w,socket,architecture
+cpu_12600k,cpu,Intel,Core i5-12600K,"i5-12600K;i5 12600K;12600K",10,16,3.7,4.9,125,LGA1700,Alder Lake
+cpu_13600k,cpu,Intel,Core i5-13600K,"i5-13600K;i5 13600K;13600K",14,20,3.5,5.1,125,LGA1700,Raptor Lake
+cpu_14600k,cpu,Intel,Core i5-14600K,"i5-14600K;i5 14600K;14600K",14,20,3.5,5.3,125,LGA1700,Raptor Lake Refresh
+cpu_7600x,cpu,AMD,Ryzen 5 7600X,"Ryzen 5 7600X;7600X",6,12,4.7,5.3,105,AM5,Zen 4
+cpu_7700x,cpu,AMD,Ryzen 7 7700X,"Ryzen 7 7700X;7700X",8,16,4.5,5.4,105,AM5,Zen 4
+cpu_7800x3d,cpu,AMD,Ryzen 7 7800X3D,"Ryzen 7 7800X3D;7800X3D",8,16,4.2,5.0,120,AM5,Zen 4 3D V-Cache
+gpu_4070,gpu,NVIDIA,GeForce RTX 4070,"RTX 4070;4070",,,,,,Ada Lovelace
+gpu_4070ti,gpu,NVIDIA,GeForce RTX 4070 Ti,"RTX 4070 Ti;4070 Ti",,,,,,Ada Lovelace
+gpu_4080,gpu,NVIDIA,GeForce RTX 4080,"RTX 4080;4080",,,,,,Ada Lovelace
+gpu_7900xt,gpu,AMD,Radeon RX 7900 XT,"RX 7900 XT;7900 XT",,,,,,RDNA 3
+gpu_7900xtx,gpu,AMD,Radeon RX 7900 XTX,"RX 7900 XTX;7900 XTX",,,,,,RDNA 3
+mobo_z790,motherboard,ASUS,ROG Strix Z790-E,"Z790-E;Z790 E Gaming",,,,,LGA1700,ATX
+mobo_b650,motherboard,MSI,MAG B650 Tomahawk,"B650 Tomahawk",,,,,AM5,ATX
+mobo_x670e,motherboard,Gigabyte,X670E AORUS Master,"X670E AORUS Master",,,,,AM5,E-ATX
+ram_ddr5_32gb_6000,ram,G.Skill,Trident Z5 RGB 32GB (2x16GB) DDR5-6000,"Trident Z5 RGB 32GB DDR5-6000;F5-6000J3038F16G",,,,,,DDR5,6000,CL30,2x16GB
+ram_ddr5_32gb_5600,ram,Corsair,Vengeance 32GB (2x16GB) DDR5-5600,"Vengeance 32GB DDR5-5600",,,,,,DDR5,5600,CL36,2x16GB
+ram_ddr5_64gb_6000,ram,G.Skill,Trident Z5 RGB 64GB (2x32GB) DDR5-6000,"Trident Z5 RGB 64GB DDR5-6000;F5-6000J3038F32G",,,,,,DDR5,6000,CL30,2x32GB
+ssd_2tb_nvme,storage,Samsung,990 PRO 2TB,"990 PRO 2TB;MZ-V9P2T0",,,,,,NVMe,M.2 2280,PCIe 4.0,2TB
+ssd_1tb_nvme,storage,WD,Black SN850X 1TB,"SN850X 1TB",,,,,,NVMe,M.2 2280,PCIe 4.0,1TB
+psu_850w,psu,Corsair,RM850x 850W,"RM850x;RM850x 2021",,,,,,850W,80+ Gold,ATX 3.0
+psu_1000w,psu,Seasonic,Prime TX-1000 1000W,"Prime TX-1000",,,,,,1000W,80+ Titanium,ATX 3.0
+case_mid,case,Fractal Design,North,"North;FD-C-NOR1",,,,,,Mid Tower,ATX,420mm GPU
+case_full,case,Lian Li,O11 Dynamic EVO,"O11 Dynamic EVO;O11D EVO",,,,,,Full Tower,E-ATX,450mm GPU
+cooler_air,cooler,Noctua,NH-D15,"NH-D15;NH-D15 chromax.black",,,,,,Air,165mm height,220W TDP
+cooler_aio,cooler,Arctic,Liquid Freezer III 360,"Liquid Freezer III 360",,,,,,AIO,360mm,300W TDP
