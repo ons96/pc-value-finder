@@ -1,0 +1,4 @@
+region_id,country,currency,electricity_price_per_kwh,tax_rate,tax_applies_to,source_url,as_of
+toronto,CA,CAD,0.124,0.13,new,https://www.oeb.ca/rates-and-your-bill/electricity-rates,2024-11-01
+vancouver,CA,CAD,0.117,0.12,new,https://www.bchydro.com/accounts-billing/rates-energy-use/electricity-rates.html,2024-11-01
+new_york,US,USD,0.223,0.08875,new,https://www.eia.gov/electricity/state/newyork/,2024-11-01

@@ -1,0 +1,28 @@
+part_id,part_type,manufacturer,model,socket,chipset,form_factor,memory_type,max_memory_gb,memory_slots,memory_channels,max_memory_speed,tdp_w,has_stock_cooler,cooler_height_mm,gpu_length_mm,vram_gb,psu_wattage,psu_efficiency_tier,psu_connectors,storage_interface,storage_capacity_gb,case_max_gpu_length_mm,case_max_cooler_height_mm,case_form_factors,price_new_cad,price_used_cad,source_url,as_of
+cpu_amd_ryzen_7_7700x,CPU,AMD,Ryzen 7 7700X,AM5,,,,,,,,105,False,,,,,,,,,,,,400,320,https://www.amd.com/en/products/specifications/processors/7400.html,2024-11-01
+cpu_intel_i5_13600k,CPU,Intel,Core i5-13600K,LGA1700,,,,,,,,125,False,,,,,,,,,,,,380,300,https://www.intel.com/content/www/us/en/products/sku/230740/intel-core-i5-13600k-processor-24m-cache-up-to-5-10-ghz.html,2024-11-01
+cpu_amd_ryzen_5_7600x,CPU,AMD,Ryzen 5 7600X,AM5,,,,,,,,105,False,,,,,,,,,,,,280,220,https://www.amd.com/en/products/specifications/processors/7400.html,2024-11-01
+cpu_intel_i5_12400f,CPU,Intel,Core i5-12400F,LGA1700,,,,,,,,65,True,,,,,,,,,,,,180,140,https://www.intel.com/content/www/us/en/products/sku/226038/intel-core-i5-12400f-processor-18m-cache-up-to-4-40-ghz.html,2024-11-01
+gpu_nvidia_rtx_4070,GPU,NVIDIA,RTX 4070,,,,,,,,,,,,285,12,,,,,,,,,600,480,https://www.nvidia.com/en-us/geforce/graphics-cards/4070/,2024-11-01
+gpu_amd_rx_7800_xt,GPU,AMD,RX 7800 XT,,,,,,,,,,,,295,16,,,,,,,,,550,440,https://www.amd.com/en/products/graphics/amd-radeon-rx-7800-xt.html,2024-11-01
+gpu_nvidia_rtx_4060,GPU,NVIDIA,RTX 4060,,,,,,,,,,,,240,8,,,,,,,,,350,280,https://www.nvidia.com/en-us/geforce/graphics-cards/4060/,2024-11-01
+gpu_amd_rx_7600,GPU,AMD,RX 7600,,,,,,,,,,,,230,8,,,,,,,,,300,240,https://www.amd.com/en/products/graphics/amd-radeon-rx-7600.html,2024-11-01
+mb_amd_b650,Motherboard,ASUS,ROG Strix B650E-F,AM5,B650,ATX,DDR5,128,4,2,6000,,,,,,,,,,,,,,250,200,https://www.asus.com/motherboards-components/motherboards/rog-strix/rog-strix-b650e-f-gaming-wifi/,2024-11-01
+mb_amd_b650m,Motherboard,MSI,MAG B650M MORTAR,AM5,B650,mATX,DDR5,128,4,2,6000,,,,,,,,,,,,,,200,160,https://www.msi.com/Motherboard/MAG-B650M-MORTAR-WIFI,2024-11-01
+mb_intel_z790,Motherboard,MSI,MAG Z790 TOMAHAWK,LGA1700,Z790,ATX,DDR5,128,4,2,7200,,,,,,,,,,,,,,280,220,https://www.msi.com/Motherboard/MAG-Z790-TOMAHAWK-WIFI,2024-11-01
+mb_intel_b760m,Motherboard,Gigabyte,B760M DS3H,LGA1700,B760,mATX,DDR5,128,4,2,6000,,,,,,,,,,,,,,160,130,https://www.gigabyte.com/Motherboard/B760M-DS3H-rev-10,2024-11-01
+ram_ddr5_32gb_6000,RAM,G.Skill,Trident Z5 RGB 32GB DDR5-6000,,,,DDR5,,2,2,6000,,,,,,,,,,32,,,,150,120,https://www.gskill.com/product/165/340/1678744510/F5-6000J3038F16GX2-TZ5RK,2024-11-01
+ram_ddr5_16gb_6000,RAM,Corsair,Vengeance 16GB DDR5-6000,,,,DDR5,,1,1,6000,,,,,,,,,,16,,,,80,65,https://www.corsair.com/us/en/Categories/Products/Memory/VENGEANCE-DDR5/p/CMH16GX5M2B6000C30,2024-11-01
+ram_ddr5_32gb_5600,RAM,Kingston,Fury Beast 32GB DDR5-5600,,,,DDR5,,2,2,5600,,,,,,,,,,32,,,,130,100,https://www.kingston.com/en/shop/kingston-fury-beast-ddr5-memory,2024-11-01
+ssd_nvme_2tb,SSD,Samsung,990 Pro 2TB,,,,,,,,,,,,,,,,,PCIe 4.0 NVMe,2000,,,,200,160,https://semiconductor.samsung.com/consumer-storage/990-pro/,2024-11-01
+ssd_nvme_1tb,SSD,WD,Black SN770 1TB,,,,,,,,,,,,,,,,,PCIe 4.0 NVMe,1000,,,,100,80,https://www.wd.com/products/internal-ssds/wd-black-sn770-nvme-ssd.html,2024-11-01
+ssd_sata_1tb,SSD,Crucial,MX500 1TB,,,,,,,,,,,,,,,,,SATA,1000,,,,80,65,https://www.crucial.com/ssds/mx500,2024-11-01
+psu_850w_gold,PSU,Corsair,RM850x 850W 80+ Gold,,,,,,,,,,,,,,850,Gold,"24-pin, 2x 8-pin CPU, 4x 8-pin PCIe",,,,,,130,100,https://www.corsair.com/us/en/Categories/Products/Power-Supply-Units/rmx-series-2021/p/CP-9020243-NA,2024-11-01
+psu_750w_bronze,PSU,EVGA,750 BQ 750W 80+ Bronze,,,,,,,,,,,,,,750,Bronze,"24-pin, 2x 8-pin CPU, 2x 8-pin PCIe",,,,,,90,70,https://www.evga.com/products/product.aspx?pn=110-BQ-0750-V1,2024-11-01
+psu_650w_gold,PSU,Seasonic,Focus GX-650 650W 80+ Gold,,,,,,,,,,,,,,650,Gold,"24-pin, 2x 8-pin CPU, 2x 8-pin PCIe",,,,,,100,80,https://seasonic.com/focus-gx-650,2024-11-01
+fan_case_120mm,Fan,Noctua,NF-A12x25 PWM,,,,,,,,,,,,,,,,,,,,,,30,25,https://noctua.at/en/nf-a12x25-pwm,2024-11-01
+fan_case_140mm,Fan,Arctic,P14 PWM PST,,,,,,,,,,,,,,,,,,,,,,15,12,https://www.arctic.de/en/P14-PWM-PST,2024-11-01
+case_mid_atx,Case,Fractal Design,North XL,,,,,,,,,,,,,,,,,,,380,180,"ATX,mATX,ITX",150,120,https://www.fractal-design.com/products/cases/north/north-xl/,2024-11-01
+case_small_atx,Case,Corsair,4000D Airflow,,,,,,,,,,,,,,,,,,,360,170,"ATX,mATX,ITX",130,100,https://www.corsair.com/us/en/Categories/Products/Cases/4000D-Airflow/p/CC-9011219-WW,2024-11-01
+cooler_air_tower,Cooler,Thermalright,Phantom Spirit 120 EVO,"AM5,LGA1700",,,,,,,,,,165,,,,,,,,,,,50,40,https://www.thermalright.com/product/phantom-spirit-120-evo/,2024-11-01
+cooler_aio_240,Cooler,Arctic,Liquid Freezer II 240,"AM5,LGA1700",,,,,,,,,,,,,,,,,,,,,60,45,https://www.arctic.de/en/Liquid-Freezer-II-240,2024-11-01

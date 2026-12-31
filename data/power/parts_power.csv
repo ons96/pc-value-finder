@@ -1,0 +1,13 @@
+part_id,part_type,manufacturer,model,idle_w,load_w,psu_efficiency_tier,psu_efficiency_20,psu_efficiency_50,psu_efficiency_100,source_url,as_of
+cpu_amd_ryzen_7_7700x,CPU,AMD,Ryzen 7 7700X,8,105,,,,,https://www.amd.com/en/products/specifications/processors/7400.html,2024-11-01
+cpu_intel_i5_13600k,CPU,Intel,Core i5-13600K,10,125,,,,,https://www.intel.com/content/www/us/en/products/sku/230740/intel-core-i5-13600k-processor-24m-cache-up-to-5-10-ghz.html,2024-11-01
+gpu_nvidia_rtx_4070,GPU,NVIDIA,RTX 4070,10,200,,,,,https://www.nvidia.com/en-us/geforce/graphics-cards/4070/,2024-11-01
+gpu_amd_rx_7800_xt,GPU,AMD,RX 7800 XT,12,263,,,,,https://www.amd.com/en/products/graphics/amd-radeon-rx-7800-xt.html,2024-11-01
+mb_amd_b650,Motherboard,ASUS,ROG Strix B650E-F,5,25,,,,,https://www.asus.com/motherboards-components/motherboards/rog-strix/rog-strix-b650e-f-gaming-wifi/,2024-11-01
+mb_intel_z790,Motherboard,MSI,MAG Z790 TOMAHAWK,5,30,,,,,https://www.msi.com/Motherboard/MAG-Z790-TOMAHAWK-WIFI,2024-11-01
+ram_ddr5_32gb_6000,RAM,G.Skill,Trident Z5 RGB 32GB DDR5-6000,3,8,,,,,https://www.gskill.com/product/165/340/1678744510/F5-6000J3038F16GX2-TZ5RK,2024-11-01
+ssd_nvme_2tb,SSD,Samsung,990 Pro 2TB,2,7,,,,,https://semiconductor.samsung.com/consumer-storage/990-pro/,2024-11-01
+psu_850w_gold,PSU,Corsair,RM850x 850W 80+ Gold,0,850,Gold,0.87,0.90,0.87,https://www.corsair.com/us/en/Categories/Products/Power-Supply-Units/rmx-series-2021/p/CP-9020243-NA,2024-11-01
+psu_750w_bronze,PSU,EVGA,750 BQ 750W 80+ Bronze,0,750,Bronze,0.82,0.85,0.82,https://www.evga.com/products/product.aspx?pn=110-BQ-0750-V1,2024-11-01
+fan_case_120mm,Fan,Noctua,NF-A12x25 PWM,0.6,1.68,,,,,https://noctua.at/en/nf-a12x25-pwm,2024-11-01
+fan_case_140mm,Fan,Arctic,P14 PWM PST,0.4,1.44,,,,,https://www.arctic.de/en/P14-PWM-PST,2024-11-01

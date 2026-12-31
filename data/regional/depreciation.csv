@@ -1,0 +1,10 @@
+part_type,annual_depreciation_rate,source_url,as_of
+CPU,0.15,https://www.techpowerup.com/gpu-specs/,2024-11-01
+GPU,0.25,https://www.techpowerup.com/gpu-specs/,2024-11-01
+Motherboard,0.10,https://pcpartpicker.com/,2024-11-01
+RAM,0.08,https://pcpartpicker.com/,2024-11-01
+SSD,0.12,https://pcpartpicker.com/,2024-11-01
+PSU,0.07,https://pcpartpicker.com/,2024-11-01
+Fan,0.05,https://pcpartpicker.com/,2024-11-01
+Case,0.03,https://pcpartpicker.com/,2024-11-01
+Cooler,0.06,https://pcpartpicker.com/,2024-11-01

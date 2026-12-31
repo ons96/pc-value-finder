@@ -1,0 +1,11 @@
+profile,min_gpu_score,min_cpu_score,min_vram_gb,min_ram_gb,min_storage_gb,notes,source_url,as_of
+coding-compile,20,60,4,16,500,"LLVM/Clang, Rust, Go compilation; multi-core CPU matters most; GPU only for compute shaders",https://llvm.org/docs/Benchmarking.html,2024-01-10
+video-edit-4k,70,75,12,32,2000,"DaVinci Resolve / Premiere Pro 4K timeline; hardware decode (NVENC/QSV); 10-bit color",https://www.pugetsystems.com/labs/articles/PugetBench-for-DaVinci-Resolve-2246/,2024-01-15
+video-edit-1080p,45,60,8,16,1000,"1080p timeline; proxy workflow; integrated GPU Quick Sync sufficient",https://www.pugetsystems.com/labs/articles/PugetBench-for-Premiere-Pro-1821/,2024-01-15
+photo-edit,30,55,6,16,500,"Lightroom / Capture One / Photoshop; single-core CPU; GPU for AI denoise",https://www.pugetsystems.com/labs/articles/Lightroom-Classic-13-3-Benchmark-2413/,2024-01-15
+local-ai,80,65,16,32,1000,"llama.cpp / ollama 7B-70B quantized; GPU offload layers; VRAM determines model size",https://github.com/ggerganov/llama.cpp/blob/master/docs/memory.md,2024-01-20
+local-ai-small,40,50,8,16,500,"llama.cpp 7B q4_k_m fits in 8GB VRAM; system RAM for context",https://github.com/ggerganov/llama.cpp/blob/master/docs/memory.md,2024-01-20
+cad-3d,65,70,12,32,500,"SolidWorks / Fusion 360 / Blender viewport; certified drivers preferred; high single-core",https://www.pugetsystems.com/labs/articles/SOLIDWORKS-2024-Workstation-Benchmark-2450/,2024-01-15
+streaming-1080p60,35,60,6,16,500,"OBS Studio x264 medium / NVENC; 1080p60; CPU preset tradeoff",https://obsproject.com/wiki/Performance-Estimation,2024-01-10
+streaming-1440p60,50,70,8,16,500,"OBS NVENC HEVC / AV1; 1440p60; GPU encode offload",https://obsproject.com/wiki/Performance-Estimation,2024-01-10
+virtualization,25,65,4,32,1000,"Proxmox / ESXi / Hyper-V homelab; many cores; RAM for VMs; GPU passthrough optional",https://pve.proxmox.com/wiki/Hardware_Recommendations,2024-01-10
