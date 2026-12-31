@@ -1,0 +1,31 @@
+part_id,condition,price,currency,region,source_url,as_of,confidence,raw_title,shipping_cost,tax_included
+cpu_12600k,new,379.99,CAD,CA,https://example.com/cpu_12600k_ca,2025-12-15T10:00:00,0.95,"Intel Core i5-12600K LGA1700 Desktop Processor",15.00,false
+cpu_12600k,new,289.99,USD,US,https://example.com/cpu_12600k_us,2025-12-15T10:00:00,0.95,"Intel Core i5-12600K LGA1700 Desktop Processor",10.00,false
+cpu_13600k,new,429.99,CAD,CA,https://example.com/cpu_13600k_ca,2025-12-15T10:00:00,0.95,"Intel Core i5-13600K LGA1700 Desktop Processor",15.00,false
+cpu_13600k,new,319.99,USD,US,https://example.com/cpu_13600k_us,2025-12-15T10:00:00,0.95,"Intel Core i5-13600K LGA1700 Desktop Processor",10.00,false
+cpu_7600x,new,329.99,CAD,CA,https://example.com/cpu_7600x_ca,2025-12-15T10:00:00,0.95,"AMD Ryzen 5 7600X AM5 Desktop Processor",12.00,false
+cpu_7600x,new,239.99,USD,US,https://example.com/cpu_7600x_us,2025-12-15T10:00:00,0.95,"AMD Ryzen 5 7600X AM5 Desktop Processor",8.00,false
+cpu_7800x3d,new,549.99,CAD,CA,https://example.com/cpu_7800x3d_ca,2025-12-15T10:00:00,0.95,"AMD Ryzen 7 7800X3D AM5 Desktop Processor",15.00,false
+cpu_7800x3d,new,399.99,USD,US,https://example.com/cpu_7800x3d_us,2025-12-15T10:00:00,0.95,"AMD Ryzen 7 7800X3D AM5 Desktop Processor",10.00,false
+gpu_4070,new,749.99,CAD,CA,https://example.com/gpu_4070_ca,2025-12-15T10:00:00,0.95,"NVIDIA GeForce RTX 4070 12GB Graphics Card",20.00,false
+gpu_4070,new,549.99,USD,US,https://example.com/gpu_4070_us,2025-12-15T10:00:00,0.95,"NVIDIA GeForce RTX 4070 12GB Graphics Card",15.00,false
+gpu_4070ti,new,1099.99,CAD,CA,https://example.com/gpu_4070ti_ca,2025-12-15T10:00:00,0.95,"NVIDIA GeForce RTX 4070 Ti 12GB Graphics Card",25.00,false
+gpu_4070ti,new=799.99,USD,US,https://example.com/gpu_4070ti_us,2025-12-15T10:00:00,0.95,"NVIDIA GeForce RTX 4070 Ti 12GB Graphics Card",15.00,false
+gpu_7900xt,new,1199.99,CAD,CA,https://example.com/gpu_7900xt_ca,2025-12-15T10:00:00,0.95,"AMD Radeon RX 7900 XT 20GB Graphics Card",25.00,false
+gpu_7900xt,new,849.99,USD,US,https://example.com/gpu_7900xt_us,2025-12-15T10:00:00,0.95,"AMD Radeon RX 7900 XT 20GB Graphics Card",15.00,false
+mobo_z790,new,399.99,CAD,CA,https://example.com/mobo_z790_ca,2025-12-15T10:00:00,0.95,"ASUS ROG Strix Z790-E Gaming WiFi Motherboard",15.00,false
+mobo_z790,new,289.99,USD,US,https://example.com/mobo_z790_us,2025-12-15T10:00:00,0.95,"ASUS ROG Strix Z790-E Gaming WiFi Motherboard",10.00,false
+mobo_b650,new,279.99,CAD,CA,https://example.com/mobo_b650_ca,2025-12-15T10:00:00,0.95,"MSI MAG B650 Tomahawk WiFi Motherboard",12.00,false
+mobo_b650,new,199.99,USD,US,https://example.com/mobo_b650_us,2025-12-15T10:00:00,0.95,"MSI MAG B650 Tomahawk WiFi Motherboard",8.00,false
+ram_ddr5_32gb_6000,new,189.99,CAD,CA,https://example.com/ram_ddr5_32gb_6000_ca,2025-12-15T10:00:00,0.95,"G.Skill Trident Z5 RGB 32GB (2x16GB) DDR5-6000 CL30",10.00,false
+ram_ddr5_32gb_6000,new,139.99,USD,US,https://example.com/ram_ddr5_32gb_6000_us,2025-12-15T10:00:00,0.95,"G.Skill Trident Z5 RGB 32GB (2x16GB) DDR5-6000 CL30",8.00,false
+ram_ddr5_64gb_6000,new,349.99,CAD,CA,https://example.com/ram_ddr5_64gb_6000_ca,2025-12-15T10:00:00,0.95,"G.Skill Trident Z5 RGB 64GB (2x32GB) DDR5-6000 CL30",12.00,false
+ram_ddr5_64gb_6000,new,259.99,USD,US,https://example.com/ram_ddr5_64gb_6000_us,2025-12-15T10:00:00,0.95,"G.Skill Trident Z5 RGB 64GB (2x32GB) DDR5-6000 CL30",10.00,false
+ssd_2tb_nvme,new,249.99,CAD,CA,https://example.com/ssd_2tb_nvme_ca,2025-12-15T10:00:00,0.95,"Samsung 990 PRO 2TB PCIe 4.0 NVMe M.2 SSD",8.00,false
+ssd_2tb_nvme,new,179.99,USD,US,https://example.com/ssd_2tb_nvme_us,2025-12-15T10:00:00,0.95,"Samsung 990 PRO 2TB PCIe 4.0 NVMe M.2 SSD",5.00,false
+psu_850w,new,179.99,CAD,CA,https://example.com/psu_850w_ca,2025-12-15T10:00:00,0.95,"Corsair RM850x 850W 80+ Gold ATX 3.0 PSU",12.00,false
+psu_850w,new,129.99,USD,US,https://example.com/psu_850w_us,2025-12-15T10:00:00,0.95,"Corsair RM850x 850W 80+ Gold ATX 3.0 PSU",8.00,false
+case_mid,new,159.99,CAD,CA,https://example.com/case_mid_ca,2025-12-15T10:00:00,0.95,"Fractal Design North Mid Tower Case",15.00,false
+case_mid,new,119.99,USD,US,https://example.com/case_mid_us,2025-12-15T10:00:00,0.95,"Fractal Design North Mid Tower Case",10.00,false
+cooler_air,new,129.99,CAD,CA,https://example.com/cooler_air_ca,2025-12-15T10:00:00,0.95,"Noctua NH-D15 Dual Tower CPU Cooler",10.00,false
+cooler_air,new,99.99,USD,US,https://example.com/cooler_air_us,2025-12-15T10:00:00,0.95,"Noctua NH-D15 Dual Tower CPU Cooler",8.00,false

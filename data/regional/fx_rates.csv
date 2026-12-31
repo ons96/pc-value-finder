@@ -1,0 +1,4 @@
+date,from_currency,to_currency,rate,source_url,checked_date
+2025-12-01,USD,CAD,1.35,https://www.bankofcanada.ca/rates/exchange/daily-exchange-rates/,2025-12-31
+2025-12-15,USD,CAD,1.36,https://www.bankofcanada.ca/rates/exchange/daily-exchange-rates/,2025-12-31
+2025-12-31,USD,CAD,1.37,https://www.bankofcanada.ca/rates/exchange/daily-exchange-rates/,2025-12-31
