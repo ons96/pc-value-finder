@@ -9,7 +9,14 @@ import sqlite3
 from pathlib import Path
 from typing import Optional
 
-from pcvalue.compat import Build, Part, enumerate_builds, load_benchmarks, load_parts
+from pcvalue.compat import (
+    Build,
+    Part,
+    compute_upgrade_headroom,
+    enumerate_builds,
+    load_benchmarks,
+    load_parts,
+)
 from pcvalue.requirements import (
     BuildSpec,
     ReasonCode,
@@ -45,6 +52,13 @@ def create_build_spec(build: Build, benchmarks: dict) -> BuildSpec:
     )
 
 
+PURPOSE_RESOLUTION = {
+    "gaming-1080p": "1080p",
+    "gaming-1440p": "1440p",
+    "gaming-4k": "4k",
+}
+
+
 def get_target_match(
     build: Build,
     benchmarks: dict,
@@ -54,13 +68,18 @@ def get_target_match(
     settings: Optional[str],
     fps: Optional[int],
     software: Optional[str],
+    min_gpu_score: Optional[float] = None,
+    min_cpu_score: Optional[float] = None,
+    min_vram_gb: Optional[float] = None,
+    min_ram_gb: Optional[float] = None,
+    min_storage_gb: Optional[float] = None,
 ) -> Optional[object]:
     build_spec = create_build_spec(build, benchmarks)
 
-    if purpose == "gaming-1440p" or purpose == "gaming-1080p":
+    if purpose in PURPOSE_RESOLUTION:
         if not game:
             return None
-        res = resolution or ("1440p" if purpose == "gaming-1440p" else "1080p")
+        res = resolution or PURPOSE_RESOLUTION[purpose]
         sett = settings or "high"
         target_fps = fps or 60
         return match_game(game, res, sett, target_fps, build_spec)
@@ -69,12 +88,21 @@ def get_target_match(
             return None
         return match_software(software, build_spec)
     elif purpose == "direct":
+        thresholds = (
+            min_gpu_score,
+            min_cpu_score,
+            min_vram_gb,
+            min_ram_gb,
+            min_storage_gb,
+        )
+        if all(t is None for t in thresholds):
+            return None
         return match_direct(
-            min_gpu_score=None,
-            min_cpu_score=None,
-            min_vram_gb=None,
-            min_ram_gb=None,
-            min_storage_gb=None,
+            min_gpu_score=min_gpu_score,
+            min_cpu_score=min_cpu_score,
+            min_vram_gb=min_vram_gb,
+            min_ram_gb=min_ram_gb,
+            min_storage_gb=min_storage_gb,
             build=build_spec,
         )
     return None
@@ -101,6 +129,11 @@ def solve(
     fx_rate: float = 1.35,
     data_dir: Path = DEFAULT_DATA_DIR,
     out_dir: Path = DEFAULT_OUT_DIR,
+    min_gpu_score: Optional[float] = None,
+    min_cpu_score: Optional[float] = None,
+    min_vram_gb: Optional[float] = None,
+    min_ram_gb: Optional[float] = None,
+    min_storage_gb: Optional[float] = None,
 ) -> list[ScoredBuild]:
     parts = load_parts(data_dir)
     benchmarks = load_benchmarks(data_dir)
@@ -111,7 +144,19 @@ def solve(
     scored_builds = []
     for build in builds[:beam_width]:
         target_match = get_target_match(
-            build, benchmarks, purpose, game, resolution, settings, fps, software
+            build,
+            benchmarks,
+            purpose,
+            game,
+            resolution,
+            settings,
+            fps,
+            software,
+            min_gpu_score=min_gpu_score,
+            min_cpu_score=min_cpu_score,
+            min_vram_gb=min_vram_gb,
+            min_ram_gb=min_ram_gb,
+            min_storage_gb=min_storage_gb,
         )
         scored = score_build(
             build,
@@ -124,7 +169,7 @@ def solve(
             fx_rate=fx_rate,
             target_match=target_match,
         )
-        scored.upgrade_headroom = {}
+        scored.upgrade_headroom = compute_upgrade_headroom(build, parts, part_power_map)
         scored_builds.append(scored)
 
     ranked = rank_builds(scored_builds, rank, budget, budget_basis, currency)
@@ -232,6 +277,11 @@ def write_sqlite(builds: list[ScoredBuild], path: Path) -> None:
         )
     """)
 
+    # Full refresh: clear previous rows so reruns do not keep stale builds
+    # or append duplicate build_parts rows.
+    cursor.execute("DELETE FROM build_parts")
+    cursor.execute("DELETE FROM builds")
+
     for b in builds:
         fan_ids = ";".join(f.part_id for f in b.build.fans)
         cooler_id = b.build.cooler.part_id if b.build.cooler else ""
@@ -269,29 +319,14 @@ def write_sqlite(builds: list[ScoredBuild], path: Path) -> None:
 
 
 def get_part_price_for_db(part: Part, condition: str, fx_rate: float = 1.35):
-    from pcvalue.tco import PartPrice
-    if condition == "new":
-        price_cad = part.price_new_cad or 0
-    else:
-        price_cad = part.price_used_cad or (part.price_new_cad or 0) * 0.8
-
-    return PartPrice(
-        part_id=part.part_id,
-        condition=condition,
-        price=price_cad,
-        currency="CAD",
-        region="toronto",
-        shipping_cost=10.0 if price_cad > 100 else 5.0,
-        source="seed",
-        source_url=part.source_url,
-        as_of=part.as_of,
-        confidence="high",
-    )
+    """Use the same pricing rule as scoring so CSV and SQLite rows agree."""
+    from pcvalue.score import get_part_price
+    return get_part_price(part, condition, fx_rate)
 
 
 def main():
     parser = argparse.ArgumentParser(description="PC Value Finder - Build Enumeration and Ranking")
-    parser.add_argument("--purpose", choices=["gaming-1440p", "gaming-1080p", "software", "direct"], default="gaming-1440p")
+    parser.add_argument("--purpose", choices=["gaming-1440p", "gaming-1080p", "gaming-4k", "software", "direct"], default="gaming-1440p")
     parser.add_argument("--budget", type=float, help="Maximum budget")
     parser.add_argument("--condition", choices=["new", "used", "any"], default="new")
     parser.add_argument("--currency", choices=["CAD", "USD"], default="CAD")
@@ -300,6 +335,11 @@ def main():
     parser.add_argument("--settings", type=str, help="Settings preset (e.g., high)")
     parser.add_argument("--fps", type=int, help="Target FPS")
     parser.add_argument("--software", type=str, help="Software profile for software purpose")
+    parser.add_argument("--min-gpu-score", type=float, help="Direct target: minimum GPU score")
+    parser.add_argument("--min-cpu-score", type=float, help="Direct target: minimum CPU score")
+    parser.add_argument("--min-vram-gb", type=float, help="Direct target: minimum VRAM in GB")
+    parser.add_argument("--min-ram-gb", type=float, help="Direct target: minimum system RAM in GB")
+    parser.add_argument("--min-storage-gb", type=float, help="Direct target: minimum storage in GB")
     parser.add_argument("--region", type=str, default="toronto", help="Region for pricing/tax/electricity")
     parser.add_argument("--years", type=float, default=5.0, help="Ownership years for TCO")
     parser.add_argument("--load-hours-week", type=float, default=10.0, help="Load hours per week")
@@ -335,6 +375,11 @@ def main():
         fx_rate=args.fx_rate,
         data_dir=args.data_dir,
         out_dir=args.out_dir,
+        min_gpu_score=args.min_gpu_score,
+        min_cpu_score=args.min_cpu_score,
+        min_vram_gb=args.min_vram_gb,
+        min_ram_gb=args.min_ram_gb,
+        min_storage_gb=args.min_storage_gb,
     )
 
     print(f"Enumerated {len(ranked)} builds")
