@@ -1,36 +1,86 @@
-name: refresh
+name: Refresh leaderboard
 
 on:
   schedule:
-    - cron: "0 6 * * *"
+    # Daily at 09:17 UTC (off-peak).
+    - cron: "17 9 * * *"
   workflow_dispatch:
+    inputs:
+      purpose:
+        description: "Build purpose"
+        required: false
+        default: "gaming-1440p"
+      game:
+        description: "Game name"
+        required: false
+        default: "Cyberpunk 2077"
+      resolution:
+        description: "Game resolution"
+        required: false
+        default: "1440p"
+      settings:
+        description: "Game settings"
+        required: false
+        default: "high"
+      fps:
+        description: "Target FPS"
+        required: false
+        default: "60"
+
+permissions:
+  contents: write
 
 concurrency:
-  group: refresh
+  group: refresh-leaderboard
   cancel-in-progress: false
 
 jobs:
   refresh:
     runs-on: ubuntu-latest
     timeout-minutes: 20
+    # Do not run for commits made by this workflow's bot account.
+    if: github.actor != 'github-actions[bot]'
     steps:
       - uses: actions/checkout@v4
         with:
-          token: ${{ secrets.GITHUB_TOKEN }}
+          fetch-depth: 0
+
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
           cache: pip
-      - run: pip install -r requirements.txt 2>/dev/null || true
-      - name: Run solver
+          cache-dependency-path: requirements-dev.txt
+
+      - name: Install dependencies
+        run: pip install -r requirements-dev.txt
+
+      - name: Collect prices, solve and render leaderboard
+        env:
+          EBAY_CLIENT_ID: ${{ secrets.EBAY_CLIENT_ID }}
+          EBAY_CLIENT_SECRET: ${{ secrets.EBAY_CLIENT_SECRET }}
+          REDDIT_CLIENT_ID: ${{ secrets.REDDIT_CLIENT_ID }}
+          REDDIT_CLIENT_SECRET: ${{ secrets.REDDIT_CLIENT_SECRET }}
         run: |
-          python -m pcvalue.solve --purpose gaming-1440p --rank net_tco --out-dir out
-      - name: Commit snapshot
+          python -m pcvalue refresh \
+            --purpose "${{ github.event.inputs.purpose || 'gaming-1440p' }}" \
+            --game "${{ github.event.inputs.game || 'Cyberpunk 2077' }}" \
+            --resolution "${{ github.event.inputs.resolution || '1440p' }}" \
+            --settings "${{ github.event.inputs.settings || 'high' }}" \
+            --fps "${{ github.event.inputs.fps || '60' }}" \
+            --out-dir out \
+            --snapshots-dir data/snapshots
+
+      - name: Run tests
+        run: python -m pytest -q
+
+      - name: Commit snapshot and leaderboard
         run: |
           git config user.name "github-actions[bot]"
-          git config user.email "github-actions[bot]@users.noreply.github.com"
-          git add out/ data/snapshots/ 2>/dev/null || true
-          git diff --cached --quiet || git commit -m "chore: daily refresh $(date -u +%Y-%m-%d)"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/snapshots out
+          if git diff --cached --quiet; then
+            echo "No changes to commit"
+            exit 0
+          fi
+          git commit -m "chore: refresh prices and leaderboard [skip ci]"
           git push
-        env:
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
