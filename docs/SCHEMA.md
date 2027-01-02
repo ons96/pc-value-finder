@@ -1,49 +1,66 @@
-# Schema (pc-value-finder)
+# Schema
 
-This document defines the tables and fields used by the package.
+Short reference for the data files and outputs. Paths are relative to the repo root.
 
-## Part model (`Part` in `pcvalue/compat.py`)
+## Input data (`data/`)
 
-One row per part in `data/seed/parts.csv`. Fields: part_id (str, unique, stable), part_type (CPU, GPU, Motherboard, RAM, SSD, PSU, Case, Cooler, Fan), manufacturer, model, socket, chipset, form_factor, memory_type, max_memory_gb, memory_slots, memory_channels, max_memory_speed, tdp_w, has_stock_cooler, cooler_height_mm, gpu_length_mm, vram_gb, psu_wattage, psu_efficiency_tier, psu_connectors, storage_interface, storage_capacity_gb, case_max_gpu_length_mm, case_max_cooler_height_mm, case_form_factors, price_new_cad, price_used_cad, source_url, as_of.
+- `seed/parts.csv` — one row per part with `part_id`, `part_type`, `manufacturer`,
+  `model`, compatibility fields (`socket`, `chipset`, `form_factor`, `memory_type`,
+  capacity and slot fields, `tdp_w`, `has_stock_cooler`, `cooler_height_mm`,
+  `gpu_length_mm`, `vram_gb`, `psu_wattage`, `psu_efficiency_tier`, `psu_connectors`,
+  `storage_interface`, `storage_capacity_gb`, case limits), price columns
+  `price_new_cad`, `price_used_cad`, and `source_url`, `as_of`.
+- `benchmarks/benchmarks.csv` — `part_id`, `part_type`, `benchmark`, `score`,
+  `source_url`, `as_of`, `notes`. See [BENCHMARKS.md](BENCHMARKS.md).
+- `requirements/games.csv` — `game`, `resolution`, `settings`, `target_fps`,
+  `min_gpu_score`, `min_cpu_score`, `min_vram_gb`, `min_ram_gb`, `notes`,
+  `source_url`, `as_of`.
+- `requirements/software.csv` — `profile`, the minimum fields including
+  `min_storage_gb`, `notes`, `source_url`, `as_of`.
+- `regional/regions.csv` — `region_id`, `country`, `currency`,
+  `electricity_price_per_kwh`, `tax_rate`, `tax_applies_to`, `source_url`, `as_of`.
+- `regional/depreciation.csv` — `part_type`, `annual_depreciation_rate`,
+  `source_url`, `as_of`.
+- `power/parts_power.csv` — `part_id`, `part_type`, `manufacturer`, `model`, `idle_w`,
+  `load_w`, optional PSU efficiency columns (`psu_efficiency_20`, `_50`, `_100`),
+  `source_url`, `as_of`.
+- `prices/latest.csv` — optional manual price input for refresh:
+  `part_id,condition,price` (optional `as_of`).
+- `snapshots/YYYY-MM-DD.json` — dated snapshot written by refresh.
 
-## Price rows (`PartPrice` in `pcvalue/tco.py`)
+## Outputs (`out/`)
 
-part_id, condition (new/used/open-box/refurb), price, currency, region, shipping_cost, source, source_url, as_of, confidence (high/medium/low).
+### `builds.csv`
 
-## Benchmark rows (`data/benchmarks/benchmarks.csv`)
+One row per scored build: `rank`, part ids (`cpu_id` ... `cooler_id`, `fan_ids`),
+`condition`, `condition_mix`, `cpu_score`, `gpu_score`, `performance_score`,
+`purchase_cost_cad`, `purchase_cost_usd`, `tax_cost_cad`, `shipping_cost_cad`,
+`electricity_cost_cad`, `resale_value_cad`, `net_tco_cad`, `net_tco_usd`,
+`value_score`, `tco_value_score`, `meets_target`, `failed_requirements`, `knock_ons`,
+`upgrade_headroom`, `is_pareto`.
 
-part_id, benchmark (e.g. gaming_composite), score (float), source_url, as_of, notes.
+### `pcvalue.sqlite`
 
-## Requirements rows (`data/requirements/games.csv`, `software.csv`)
+- `builds` — same fields as `builds.csv` (`rank` is the primary key; booleans are 0/1;
+  `failed_requirements` is joined by `;`, `upgrade_headroom` is JSON).
+- `build_parts` — one row per part in each build: `build_id`, `part_id`, `condition`,
+  `price`, `currency`, `region`, `shipping_cost`, `source`, `source_url`, `as_of`,
+  `confidence`. `build_id` references `builds.rank`. Refresh clears and rewrites both
+  tables.
 
-games: game, resolution, settings, target_fps, min_gpu_score, min_cpu_score, min_vram_gb, min_ram_gb, notes, source_url, as_of.
-software: profile, min_gpu_score, min_cpu_score, min_vram_gb, min_ram_gb, min_storage_gb, notes, source_url, as_of.
+### `coverage.json`
 
-## Regional rows (`data/regional/regions.csv`)
+Per-source collection status for refresh: `sources` has `seed`, `manual_csv`, `ebay`
+and `reddit`; each has `status` (`ok`, `skipped` or `error`), `rows`, and a `reason`
+when skipped or failed. `failures` lists error messages. Secret values are never
+written.
 
-region_id, country, currency, electricity_price_per_kwh, tax_rate, tax_applies_to (new/used/none/all), source_url, as_of.
+### `index.html`
 
-## Part power rows (`data/power/parts_power.csv`)
+Static leaderboard from `pcvalue/report.py`. No external scripts, fonts or CDN assets.
 
-part_id, part_type, manufacturer, model, idle_w, load_w, psu_efficiency_tier, psu_efficiency_20, psu_efficiency_50, psu_efficiency_100, source_url, as_of.
+### Snapshot JSON
 
-## Depreciation rows (`data/regional/depreciation.csv`)
-
-part_type, annual_depreciation_rate, source_url, as_of.
-
-## Build rows (SQLite `builds` table, CSV `out/builds.csv`)
-
-See docs/SCORE.md and pcvalue/solve.py.
-
-## SQLite tables
-
-- builds: one row per scored build.
-- build_parts: per-part price rows for each build.
-
-## Storage module
-
-pcvalue/storage.py provides helpers to read/write CSV and SQLite.
-
-## Missing data rule
-
-Missing data never passes a check. See docs/REQUIREMENTS.md.
+`data/snapshots/YYYY-MM-DD.json` contains `as_of`, `prices` (`part_id` ->
+`condition` -> price), `top_builds` (for `new`, `used`, `any`) and `price_changes`
+(drops, rises, unchanged, `compared_to`).

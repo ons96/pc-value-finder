@@ -47,11 +47,12 @@ Build tasks live on the task board: `ons96/task-board`, label `project:pc-value-
 - Requirement thresholds, part power draw, electricity prices and tax rates are curated tables with source URL and date per row. They are estimates and can be overridden.
 - Reusable inputs: `ons96/amazon-ca-price-tracker` (existing Canada price tracking patterns), OpenBenchmarking/Phoronix Test Suite (GPL-3.0) where useful, Google OR-Tools (Apache-2.0) only if stdlib search is not enough.
 
-## Planned layout
+## Layout
 
 ```
 pcvalue/            # Python package (stdlib first, sqlite3, csv, json)
-  data_sources/     # price collectors and benchmark loaders
+  __main__.py       # python -m pcvalue entry point (solve, recommend, refresh)
+  benchmarks.py     # benchmark dataset loader and validation
   compat.py         # compatibility and upgrade rules
   requirements.py   # game/software target matcher
   tco.py            # electricity, tax, shipping, resale -> net TCO
@@ -63,9 +64,9 @@ pcvalue/            # Python package (stdlib first, sqlite3, csv, json)
   cli.py
 data/
   seed/             # curated seed parts
-  benchmarks/       # curated gaming benchmark scores
+  benchmarks/       # curated gaming benchmark scores with source URL and date per row
   requirements/     # game and software targets
-  regional/         # electricity price, sales tax, FX rates
+  regional/         # electricity price, sales tax, depreciation rates
   power/            # idle/load watts per part
   snapshots/        # dated price snapshots
 out/
@@ -74,7 +75,7 @@ out/
   index.html        # static leaderboard
   coverage.json     # per-source collection status
 tests/
-docs/               # SCHEMA.md, SCORE.md, SOURCES.md, BENCHMARKS.md, REQUIREMENTS.md, TCO.md
+docs/               # USAGE.md, SCHEMA.md, SCORE.md, SOURCES.md, BENCHMARKS.md, REQUIREMENTS.md, TCO.md
 ```
 
 ## Prior art
