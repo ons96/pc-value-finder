@@ -9,7 +9,7 @@ It answers two questions:
 
 ## Status
 
-Planning stage. Build tasks live on the task board: `ons96/task-board`, label `project:pc-value-finder`.
+Working Python package. Core modules: compat, requirements, tco, score, solve, config, models, storage. Docs in `docs/`. Tests: `pytest -q`.
 
 ## What it will do
 
