@@ -6,6 +6,7 @@ from pcvalue.compat import (
     Build,
     load_parts,
     load_benchmarks,
+    validate_benchmarks,
     check_cpu_motherboard,
     check_ram_motherboard,
     check_gpu_case,
@@ -53,6 +54,11 @@ def test_load_benchmarks():
     gpu_bench = benchmarks["gpu_nvidia_rtx_4070"]
     assert "gaming_composite" in gpu_bench
     assert gpu_bench["gaming_composite"] == 75
+
+
+def test_validate_benchmarks():
+    errors = validate_benchmarks()
+    assert errors == []
 
 
 def test_check_cpu_motherboard():

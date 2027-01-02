@@ -118,6 +118,32 @@ def load_benchmarks(data_dir: Path = DEFAULT_DATA_DIR) -> dict[str, dict[str, fl
     return benchmarks
 
 
+def validate_benchmarks(data_dir: Path = DEFAULT_DATA_DIR) -> list[str]:
+    """Validate benchmark CSV: required columns, no duplicate ids, positive scores."""
+    errors = []
+    bench_file = data_dir / "benchmarks" / "benchmarks.csv"
+    if not bench_file.exists():
+        return ["benchmarks file missing"]
+    with open(bench_file, newline="", encoding="utf-8") as f:
+        reader = csv.DictReader(f)
+        required = {"part_id", "benchmark", "score", "source_url", "as_of"}
+        if not required.issubset(set(reader.fieldnames or [])):
+            errors.append("missing required columns")
+            return errors
+        seen = set()
+        for row in reader:
+            key = (row["part_id"], row["benchmark"])
+            if key in seen:
+                errors.append(f"duplicate id: {key}")
+            seen.add(key)
+            try:
+                if float(row["score"]) <= 0:
+                    errors.append(f"non-positive score: {key}")
+            except ValueError:
+                errors.append(f"invalid score: {key}")
+    return errors
+
+
 def get_cpu_gaming_score(part_id: str, benchmarks: dict[str, dict[str, float]]) -> Optional[float]:
     """Get the gaming composite score for a CPU."""
     return benchmarks.get(part_id, {}).get("gaming_composite")
