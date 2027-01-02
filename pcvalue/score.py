@@ -36,15 +36,31 @@ class ScoredBuild:
 
 
 def get_part_price(part: Part, condition: str, fx_rate: float = 1.35) -> PartPrice:
+    """Return the seed price for a part in the requested condition.
+
+    ``condition="any"`` picks the cheapest available condition (new or used)
+    for each part and records the chosen condition on the price row.
+    """
     if condition == "new":
         price_cad = part.price_new_cad or 0
+        resolved_condition = "new"
+    elif condition == "any":
+        candidates = []
+        if part.price_new_cad is not None:
+            candidates.append(("new", part.price_new_cad))
+        if part.price_used_cad is not None:
+            candidates.append(("used", part.price_used_cad))
+        if candidates:
+            resolved_condition, price_cad = min(candidates, key=lambda c: c[1])
+        else:
+            resolved_condition, price_cad = "new", 0.0
     else:
-        price_cad = part.price_used_cad or (part.price_new_cad or 0) * 0.8
+        price_cad = part.price_used_cad if part.price_used_cad is not None else (part.price_new_cad or 0) * 0.8
+        resolved_condition = condition
 
-    price_usd = price_cad / fx_rate
     return PartPrice(
         part_id=part.part_id,
-        condition=condition,
+        condition=resolved_condition,
         price=price_cad,
         currency="CAD",
         region="toronto",
@@ -189,14 +205,42 @@ def rank_builds(
 
 
 def mark_pareto_frontier(builds: list[ScoredBuild], currency: str = "CAD") -> None:
+    """Mark builds no other build dominates on cost and performance.
+
+    A build is dominated when another build costs the same or less and has
+    greater or equal performance, with at least one strict improvement.
+    Exact ties on cost and performance are both kept. Builds with no
+    performance score are never Pareto-optimal.
+    """
     cost_attr = "purchase_cost_cad" if currency == "CAD" else "purchase_cost_usd"
 
-    sorted_builds = sorted(builds, key=lambda b: getattr(b, cost_attr))
+    sorted_builds = sorted(
+        builds,
+        key=lambda b: (
+            getattr(b, cost_attr),
+            -(b.performance_score if b.performance_score is not None else float("-inf")),
+        ),
+    )
 
-    max_perf = -1.0
-    for b in sorted_builds:
-        if b.performance_score is not None and b.performance_score >= max_perf:
-            b.is_pareto = True
-            max_perf = b.performance_score
-        else:
-            b.is_pareto = False
+    max_perf_cheaper = float("-inf")
+    index = 0
+    while index < len(sorted_builds):
+        cost = getattr(sorted_builds[index], cost_attr)
+        group = []
+        while index < len(sorted_builds) and getattr(sorted_builds[index], cost_attr) == cost:
+            group.append(sorted_builds[index])
+            index += 1
+
+        scores = [b.performance_score for b in group if b.performance_score is not None]
+        group_best = max(scores) if scores else None
+        for b in group:
+            if (
+                b.performance_score is not None
+                and b.performance_score == group_best
+                and b.performance_score > max_perf_cheaper
+            ):
+                b.is_pareto = True
+            else:
+                b.is_pareto = False
+        if group_best is not None and group_best > max_perf_cheaper:
+            max_perf_cheaper = group_best

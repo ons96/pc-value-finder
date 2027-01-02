@@ -335,7 +335,11 @@ def compute_build_performance(build: Build, benchmarks: dict[str, dict[str, floa
     return cpu_score, gpu_score, bottleneck_score
 
 
-def compute_upgrade_headroom(build: Build, parts: dict[str, Part]) -> dict:
+def compute_upgrade_headroom(
+    build: Build,
+    parts: dict[str, Part],
+    part_power_map: Optional[dict[str, PartPower]] = None,
+) -> dict:
     headroom = {}
 
     if build.cpu.socket:
@@ -347,9 +351,9 @@ def compute_upgrade_headroom(build: Build, parts: dict[str, Part]) -> dict:
         headroom["cpu_upgrades"] = len(cpu_upgrades)
 
     if build.motherboard.memory_slots and build.motherboard.max_memory_gb:
-        current_ram_gb = build.ram.storage_capacity_gb or 0
         max_ram_gb = build.motherboard.max_memory_gb
-        slots_used = 1
+        # A RAM kit row records its stick count in memory_slots.
+        slots_used = build.ram.memory_slots or 1
         slots_total = build.motherboard.memory_slots
         headroom["free_ram_slots"] = max(0, slots_total - slots_used)
         headroom["max_ram_gb"] = max_ram_gb
@@ -359,11 +363,10 @@ def compute_upgrade_headroom(build: Build, parts: dict[str, Part]) -> dict:
         headroom["free_m2_slots"] = max(0, m2_slots - 1)
 
     if build.psu.psu_wattage:
-        part_power_map = load_part_power()
+        if part_power_map is None:
+            part_power_map = load_part_power()
         ok, _, required_w = check_psu_wattage(build, part_power_map)
         headroom["psu_headroom_w"] = build.psu.psu_wattage - required_w
-
-    return headroom
 
     return headroom
 
