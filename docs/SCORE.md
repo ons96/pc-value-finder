@@ -1,42 +1,44 @@
-# Score definitions (pc-value-finder)
+# Score
+
+This page defines how a build is scored, ranked and marked on the Pareto frontier.
+The code is in `pcvalue/score.py` and `pcvalue/compat.py`.
 
 ## Performance score
 
-Bottleneck model:
+- CPU score = the part's `gaming_composite` benchmark row.
+- GPU score = the part's `gaming_composite` row (which equals its `gaming_1440p` score).
+- If RAM runs in a single channel, both scores are multiplied by 0.85 (a 15% penalty).
+- Performance score = `min(CPU score, GPU score)` when both are present. If only one
+  score is present, the other is ignored. If neither is present, the build has no
+  performance score and no value score.
 
-performance_score = min(cpu_score, gpu_score)
+Missing benchmark rows are never imputed. A requirement check that needs a missing
+score fails with `missing_gpu_score` or `missing_cpu_score`.
 
-RAM channel penalty: if ram_channels < 2, cpu_score *= 0.85 and gpu_score *= 0.85.
-Missing benchmark data yields None.
+## Value scores
 
-## Value score
+- **Value score** = `performance score / purchase cost`.
+- **TCO value** = `performance score / net TCO`.
+- The money part uses CAD, or USD when the CLI `--currency USD` option is set.
+  See [TCO.md](TCO.md) for the cost formula.
 
-value_score = performance_score / purchase_cost
+## Ranking
 
-## TCO value
+- `value`: highest value score first.
+- `tco_value`: highest TCO value first.
+- `net_tco`: lowest net TCO first. `solve` keeps only builds that meet the target.
+  `recommend` lists passing builds first, then builds that miss the target with their
+  failed checks.
 
-tco_value = performance_score / net_tco
+## Pareto frontier
 
-## Net TCO
+Sort builds by purchase cost, lowest first. A build is on the frontier when no cheaper
+build has at least the same performance score. A build with no performance score is not
+on the frontier. When `recommend --frontier` is used, only frontier builds are shown;
+ties keep both builds.
 
-net_tco = purchase_cost + electricity_cost - resale_value + optional upgrade_cost
+## Target status
 
-purchase_cost = parts_subtotal + sales_tax + shipping
-electricity_cost uses wall power: wall_w = dc_w / efficiency, for load and idle hours, over ownership years.
-resale_value is depreciated value at end of ownership period.
-
-## meets_target flag
-
-true only when every check of the chosen requirement profile passes. Missing data fails with a reason code.
-
-## Rounding
-
-Costs to 2 decimals in output. Scores to 1 decimal (performance) or 6 decimals (value) in CSV. Internal math uses full precision.
-
-## New vs used
-
-new uses price_new_cad. used uses price_used_cad or price_new_cad * 0.8. Tax per region row. Shipping from price row.
-
-## Low-confidence inputs
-
-Price rows carry confidence (high/medium/low). Used-price fallback estimates are low. Missing part power yields default PSU efficiency 0.85. Curated rates and thresholds carry source_url and as_of.
+`meets_target` is true only when every check for the chosen target passes. Each failed
+check is reported as `check_name:reason_code`, for example `gpu_score:gpu_score_low`.
+See [REQUIREMENTS.md](REQUIREMENTS.md) for the check list.

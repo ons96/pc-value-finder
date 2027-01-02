@@ -1,21 +1,49 @@
-# Requirements (pc-value-finder)
+# Requirements
 
-## Where thresholds come from
+Targets turn a game, a software profile or direct thresholds into checks a build must
+pass. The code and reason codes are in `pcvalue/requirements.py`. The curated tables
+are in `data/requirements/games.csv` and `data/requirements/software.csv`.
 
-Game and software thresholds are rough estimates from cited public benchmarks. Each row has source_url, as_of and notes. No bulk copying of copyrighted tables.
+## Targets
 
-## Units
+- **Game:** `--game`, `--resolution`, `--settings`, `--fps`. The four values must match
+  one row of `games.csv` (for example `Cyberpunk 2077`, `1440p`, `high`, `60`). An
+  unknown combination fails with `game_profile:game_not_found`.
+- **Software profile:** `--software NAME` must match one row of `software.csv` (for
+  example `video-edit-4k`). An unknown name fails with
+  `software_profile:profile_not_found`.
+- **Direct thresholds:** `--min-gpu-score`, `--min-cpu-score`, `--min-vram-gb`,
+  `--min-ram-gb`, `--min-storage-gb`. A `None` threshold is skipped. Direct mode with
+  no thresholds means no target.
 
-min_gpu_score, min_cpu_score: same scale as benchmark table. min_vram_gb, min_ram_gb, min_storage_gb: gigabytes. target_fps: frames per second.
+Each requirement row has `min_gpu_score`, `min_cpu_score`, `min_vram_gb`,
+`min_ram_gb`, optional `min_storage_gb` (software only), plus `notes`, `source_url`
+and `as_of`.
 
-## Matcher
+## Checks
 
-pcvalue/requirements.py provides match_game, match_software, match_direct. Returns pass/fail plus failed checks with required and actual values.
+For each set threshold the matcher compares the build value with the threshold:
+`pass` when actual >= required, else fail.
 
-## Single-channel penalty
+| Check | Build value | Failure code |
+| --- | --- | --- |
+| `gpu_score` | GPU gaming score, 15% penalty for single-channel RAM | `gpu_score_low` or `missing_gpu_score` |
+| `cpu_score` | CPU gaming score, 15% penalty for single-channel RAM | `cpu_score_low` or `missing_cpu_score` |
+| `vram_gb` | GPU VRAM | `vram_low` or `missing_vram` |
+| `ram_total_gb` | Total RAM | `ram_total_low` or `missing_ram_total` |
+| `ram_channels` | RAM channel count (checked when RAM is required) | `ram_channels_low` or `missing_ram_channels` |
+| `storage_gb` | Storage capacity (software only) | `storage_low` or `missing_storage` |
 
-Compat rules report single-channel flag; score applies 0.85 multiplier. Capacity checked in matcher.
+A missing build value fails the check. Missing data is never treated as a pass.
 
-## Missing data
+## Result
 
-Missing data fails the check with a reason code. Never passes by default.
+A build meets the target only when all checks pass (`meets_target = true`). The CLI
+and report list failed checks as `check_name:reason_code`, for example
+`gpu_score:gpu_score_low`.
+
+## Editing targets
+
+Update the row in the CSV and keep `notes`, `source_url` and `as_of` current. Game
+thresholds use the same 0-100 gaming scale as `data/benchmarks/benchmarks.csv`; see
+[BENCHMARKS.md](BENCHMARKS.md) and [SCORE.md](SCORE.md).
