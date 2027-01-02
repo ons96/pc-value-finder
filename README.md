@@ -9,7 +9,9 @@ It answers two questions:
 
 ## Status
 
-Working Python package. Core modules: compat, requirements, tco, score, solve, config, models, storage. Docs in `docs/`. Tests: `pytest -q`.
+Working Python package with seed data: build enumerator and value/TCO scorer (`python -m pcvalue solve`), recommendation CLI with text, JSON and static HTML output (`python -m pcvalue recommend`), and a daily refresh job that writes `out/index.html`, `out/coverage.json` and dated snapshots (`python -m pcvalue refresh`). See [docs/USAGE.md](docs/USAGE.md).
+
+Build tasks live on the task board: `ons96/task-board`, label `project:pc-value-finder`.
 
 ## What it will do
 
@@ -55,8 +57,10 @@ pcvalue/            # Python package (stdlib first, sqlite3, csv, json)
   tco.py            # electricity, tax, shipping, resale -> net TCO
   score.py          # value and TCO scores
   solve.py          # build enumeration and ranking
+  recommend.py      # recommendation CLI (text, JSON, HTML)
+  refresh.py        # daily refresh pipeline (prices, snapshots, coverage)
+  report.py         # static HTML leaderboard
   cli.py
-  report.py
 data/
   seed/             # curated seed parts
   benchmarks/       # curated gaming benchmark scores
